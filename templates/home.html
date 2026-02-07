@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>رَصين</title>
+
+<style>
+/* 🔴 هذا السطر يحل 60% من المشكلة */
+html, body{
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  font-family: "Segoe UI", Tahoma, Arial;
+}
+
+/* HERO */
+.hero{
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background-image: url('/static/images/hero.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* OVERLAY */
+.hero::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+}
+
+/* CONTENT */
+.hero-content{
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+}
+
+.hero-content h1{
+  font-size: 52px;
+  margin-bottom: 20px;
+}
+
+.hero-content p{
+  font-size: 20px;
+  max-width: 600px;
+}
+</style>
+</head>
+
+<body>
+
+{% include "header.html" %}
+
+<main>
+  <section class="hero">
+    <div class="hero-content">
+      <div>
+        <h1>رَصين</h1>
+        <p>منصة تجارة إلكترونية حديثة تجمع بين البساطة والاحترافية</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+{% include "footer.html" %}
+
+</body>
+</html>

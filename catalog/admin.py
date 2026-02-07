@@ -25,7 +25,7 @@ class InventoryInline(admin.StackedInline):
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-    list_display = ('name', 'category', 'is_active')
+    list_display = ('name', 'category')
     search_fields = ('name',)
-    list_filter = ('is_active', 'category')
+    list_filter = ('category',)
     inlines = [ProductImageInline, PriceInline, InventoryInline]

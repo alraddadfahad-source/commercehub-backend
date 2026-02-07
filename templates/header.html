@@ -1,0 +1,58 @@
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <img src="/static/images/logotow.jpg" alt="Raseen Logo">
+      <span class="brand-name">رَصين</span>
+    </div>
+
+    <nav class="nav">
+      <a href="#">الرئيسية</a>
+      <a href="#">المنتجات</a>
+      <a href="#">تواصل معنا</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.site-header{
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  z-index: 1000;
+  background: transparent;
+}
+
+.header-inner{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 60px;
+}
+
+.brand{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand img{
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.brand-name{
+  font-size: 22px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.nav a{
+  margin-left: 25px;
+  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
+}
+</style>

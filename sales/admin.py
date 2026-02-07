@@ -8,30 +8,36 @@ from .models import (
 )
 
 
-class CartItemInline(admin.TabularInline):
-    model = CartItem
-    extra = 0
-
-
 @admin.register(Cart)
 class CartAdmin(admin.ModelAdmin):
     list_display = ('id', 'user', 'created_at')
-    inlines = [CartItemInline]
+    list_filter = ('created_at',)
 
 
-class OrderItemInline(admin.TabularInline):
-    model = OrderItem
-    extra = 0
+@admin.register(CartItem)
+class CartItemAdmin(admin.ModelAdmin):
+    list_display = ('cart', 'product', 'quantity')
 
 
 @admin.register(Order)
 class OrderAdmin(admin.ModelAdmin):
     list_display = ('id', 'user', 'status', 'created_at')
-    list_filter = ('status',)
-    inlines = [OrderItemInline]
+    list_filter = ('status', 'created_at')
+
+
+@admin.register(OrderItem)
+class OrderItemAdmin(admin.ModelAdmin):
+    list_display = ('order', 'product', 'quantity', 'price')
 
 
 @admin.register(PaymentTransaction)
 class PaymentTransactionAdmin(admin.ModelAdmin):
-    list_display = ('transaction_id', 'order', 'amount', 'success', 'created_at')
-    list_filter = ('success',)
+    list_display = (
+        'transaction_id',
+        'order',
+        'amount',
+        'payment_method',
+        'status',
+        'created_at'
+    )
+    list_filter = ('payment_method', 'status')
